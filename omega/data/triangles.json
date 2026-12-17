@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-17T19:55:51.167Z",
-  "block": 139932868,
+  "timestamp": "2026-12-17T23:27:11.281Z",
+  "block": 139960993,
   "chainId": 56,
   "scope": "9 tokens, 3 venue factories, all V2 2/3 hop stablecoin cycles with analytical sizing optimizer",
   "sizeOptimizer": "closed_form_constant_product_after_fees",
-  "optimalCandidates": 2280,
+  "optimalCandidates": 2215,
   "method": "V2_RESERVE_MODEL_ONLY_NOT_TRANSACTION",
   "venues": [
     "PancakeV2",
     "BiswapV2",
     "ApeSwap"
   ],
-  "poolsRead": 87,
-  "distinctPaths": 1968,
-  "amountsSampled": 29505,
-  "grossPositiveTests": 2249,
+  "poolsRead": 89,
+  "distinctPaths": 2104,
+  "amountsSampled": 31166,
+  "grossPositiveTests": 2231,
   "indicativePositivePaths": 0,
   "positiveAfterFullAtomicSimulation": 0,
   "positiveAfterFullAtomicSimulationNetUsd": 0,
@@ -22,8 +22,62 @@
   "caveat": "Assumed token USD parity, flash premium 9 bps, gas $0.035/$0.065, 10 bps competition stress, ApeSwap fee 30 bps conservative. Results NOT executable until exact fork transaction and token tax checks.",
   "top": [
     {
+      "route": "USDC→WBNB→USDC",
+      "amount": 0.058323,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
+          "feeBps": 20
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "WBNB",
+          "to": "USDC",
+          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": 0.000154402021516133,
+      "flashPremiumAssumedUsd": 0.000052490699999999995,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 0.00005847740202151614,
+      "netIndicativeUsd": -0.03495656608050538,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→WBNB→USDC",
+      "amount": 0.025765,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
+          "feeBps": 25
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "WBNB",
+          "to": "USDC",
+          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": 0.000057450351103456,
+      "flashPremiumAssumedUsd": 0.0000231885,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 0.000025822450351103456,
+      "netIndicativeUsd": -0.03499156059924765,
+      "block": 139960993
+    },
+    {
       "route": "USDT→DOGE→USDT",
-      "amount": 0.003282,
+      "amount": 0.001041,
       "steps": [
         {
           "venue": "ApeSwap",
@@ -41,16 +95,43 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 0.000081658690996027,
-      "flashPremiumAssumedUsd": 0.0000029538,
+      "grossUsdAssumingPeg": 0.000009539078653716,
+      "flashPremiumAssumedUsd": 9.369e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 0.0000033636586909960273,
-      "netIndicativeUsd": -0.034924658767694974,
-      "block": 139932868
+      "competitionStressUsd": 0.000001050539078653716,
+      "netIndicativeUsd": -0.03499244836042494,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001202,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDC",
+          "to": "BTCB",
+          "pool": "0x2dF244535624761f6fCc381CaE3e9b903429d9Ff",
+          "feeBps": 25
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "BTCB",
+          "to": "USDC",
+          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": 0.000008164451635013,
+      "flashPremiumAssumedUsd": 0.0000010818,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 0.000001210164451635013,
+      "netIndicativeUsd": -0.03499412751281662,
+      "block": 139960993
     },
     {
       "route": "USDT→DOGE→USDT",
-      "amount": 0.002435,
+      "amount": 0.000759,
       "steps": [
         {
           "venue": "BiswapV2",
@@ -68,16 +149,16 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 0.000048510481769114,
-      "flashPremiumAssumedUsd": 0.0000021915,
+      "grossUsdAssumingPeg": 0.000005703645193014,
+      "flashPremiumAssumedUsd": 6.831e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 0.000002483510481769114,
-      "netIndicativeUsd": -0.03495616452871266,
-      "block": 139932868
+      "competitionStressUsd": 7.64703645193014e-7,
+      "netIndicativeUsd": -0.03499574415845218,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
-      "amount": 0.001133,
+      "amount": 0.000463,
       "steps": [
         {
           "venue": "BiswapV2",
@@ -95,66 +176,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 0.00002210766331563,
-      "flashPremiumAssumedUsd": 0.0000010197,
+      "grossUsdAssumingPeg": 0.000004206558001935,
+      "flashPremiumAssumedUsd": 4.1669999999999997e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 0.00000115510766331563,
-      "netIndicativeUsd": -0.03498006714434769,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→CAKE→USDT",
-      "amount": 0.005125,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDT",
-          "to": "CAKE",
-          "pool": "0x5032A2fB29B72ad8dAcC71429A2a81DF637433bb",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "CAKE",
-          "to": "USDT",
-          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": 0.000029144103499897,
-      "flashPremiumAssumedUsd": 0.0000046125,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 0.000005154144103499898,
-      "netIndicativeUsd": -0.034980622540603606,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→CAKE→USDT",
-      "amount": 0.00054,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "CAKE",
-          "pool": "0xC32f6cF83C153729153f15bDFD5BbC9E9148947F",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "CAKE",
-          "to": "USDT",
-          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": 0.000002456436444627,
-      "flashPremiumAssumedUsd": 4.86e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 5.42456436444627e-7,
-      "netIndicativeUsd": -0.03499857201999182,
-      "block": 139932868
+      "competitionStressUsd": 4.67206558001935e-7,
+      "netIndicativeUsd": -0.03499667734855607,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
@@ -181,11 +208,11 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 1.9986959634442e-8,
       "netIndicativeUsd": -0.034999050127325196,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDT→BSW→USDT",
-      "amount": 0.000062,
+      "amount": 0.000052,
       "steps": [
         {
           "venue": "PancakeV2",
@@ -203,16 +230,16 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 9.89041823246e-7,
-      "flashPremiumAssumedUsd": 5.5800000000000003e-8,
+      "grossUsdAssumingPeg": 7.26181268943e-7,
+      "flashPremiumAssumedUsd": 4.6799999999999996e-8,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 6.2989041823246e-8,
-      "netIndicativeUsd": -0.03499912974721858,
-      "block": 139932868
+      "competitionStressUsd": 5.2726181268943e-8,
+      "netIndicativeUsd": -0.03499937334491233,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
-      "amount": 0.000011,
+      "amount": 0.000015,
       "steps": [
         {
           "venue": "PancakeV2",
@@ -230,39 +257,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 3.37471577088e-7,
-      "flashPremiumAssumedUsd": 9.9e-9,
+      "grossUsdAssumingPeg": 6.1854391985e-7,
+      "flashPremiumAssumedUsd": 1.35e-8,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 1.1337471577088001e-8,
-      "netIndicativeUsd": -0.0349996837658945,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→DOGE→USDT",
-      "amount": 0.000132,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "DOGE",
-          "pool": "0xC5fEaF5cA55b406697f32b4a2811d2670582B821",
-          "feeBps": 30
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "DOGE",
-          "to": "USDT",
-          "pool": "0xC17555705C3bdc8Ec3e0d33dC9Bbe78A36fffAC2",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": 5.01889521539e-7,
-      "flashPremiumAssumedUsd": 1.188e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 1.3250188952153902e-7,
-      "netIndicativeUsd": -0.03499974941236799,
-      "block": 139932868
+      "competitionStressUsd": 1.561854391985e-8,
+      "netIndicativeUsd": -0.03499941057462407,
+      "block": 139960993
     },
     {
       "route": "USDC→BSW→USDC",
@@ -289,11 +289,11 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 1.228122850207e-9,
       "netIndicativeUsd": -0.03499977400527265,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDT→BTCB→USDT",
-      "amount": 0.000005,
+      "amount": 0.00001,
       "steps": [
         {
           "venue": "BiswapV2",
@@ -311,16 +311,16 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 3.58415522e-8,
-      "flashPremiumAssumedUsd": 4.500000000000001e-9,
+      "grossUsdAssumingPeg": 1.48530395191e-7,
+      "flashPremiumAssumedUsd": 9.000000000000001e-9,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 5.0358415522e-9,
-      "netIndicativeUsd": -0.03499997369428935,
-      "block": 139932868
+      "competitionStressUsd": 1.0148530395191001e-8,
+      "netIndicativeUsd": -0.03499987061813521,
+      "block": 139960993
     },
     {
       "route": "USDT→BTCB→USDT",
-      "amount": 0.000005,
+      "amount": 0.00001,
       "steps": [
         {
           "venue": "PancakeV2",
@@ -338,120 +338,66 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": 3.5534033969e-8,
-      "flashPremiumAssumedUsd": 4.500000000000001e-9,
+      "grossUsdAssumingPeg": 1.36014807321e-7,
+      "flashPremiumAssumedUsd": 9.000000000000001e-9,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 5.035534033969001e-9,
-      "netIndicativeUsd": -0.03499997400150007,
-      "block": 139932868
+      "competitionStressUsd": 1.0136014807320999e-8,
+      "netIndicativeUsd": -0.03499988312120749,
+      "block": 139960993
     },
     {
-      "route": "USDC→WBNB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "WBNB",
-          "to": "USDC",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000002373397538815,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.97626602461185e-7,
-      "netIndicativeUsd": -0.035004271024141276,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→BUSD→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "BUSD",
-          "pool": "0x2e707261d086687470B515B320478Eb1C88D49bb",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "BUSD",
-          "to": "USDT",
-          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000002427439848379,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.97572560151621e-7,
-      "netIndicativeUsd": -0.035004325012408535,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→WBNB→USDT",
+      "route": "USDT→ETH→USDT",
       "amount": 0.001,
       "steps": [
         {
           "venue": "BiswapV2",
           "from": "USDT",
-          "to": "WBNB",
-          "pool": "0x8840C6252e2e86e545deFb6da98B2a0E26d8C1BA",
+          "to": "ETH",
+          "pool": "0x63b30de1A998e9E64FD58A21F68D323B9BcD8F85",
           "feeBps": 20
         },
         {
           "venue": "ApeSwap",
-          "from": "WBNB",
+          "from": "ETH",
           "to": "USDT",
-          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
+          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
           "feeBps": 30
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000002551345540478,
+      "grossUsdAssumingPeg": -0.000001448956662525,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.97448654459522e-7,
-      "netIndicativeUsd": -0.03500444879419494,
-      "block": 139932868
+      "competitionStressUsd": 9.98551043337475e-7,
+      "netIndicativeUsd": -0.03500334750770587,
+      "block": 139960993
     },
     {
-      "route": "USDT→BUSD→USDT",
+      "route": "USDT→ETH→USDT",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "BiswapV2",
+          "venue": "PancakeV2",
           "from": "USDT",
-          "to": "BUSD",
-          "pool": "0xDA8ceb724A06819c0A5cDb4304ea0cB27F8304cF",
-          "feeBps": 20
+          "to": "ETH",
+          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
+          "feeBps": 25
         },
         {
-          "venue": "PancakeV2",
-          "from": "BUSD",
+          "venue": "ApeSwap",
+          "from": "ETH",
           "to": "USDT",
-          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
-          "feeBps": 25
+          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
+          "feeBps": 30
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.00000259011682943,
+      "grossUsdAssumingPeg": -0.000002506041080228,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.9740988317057e-7,
-      "netIndicativeUsd": -0.035004487526712605,
-      "block": 139932868
+      "competitionStressUsd": 9.97493958919772e-7,
+      "netIndicativeUsd": -0.03500440353503915,
+      "block": 139960993
     },
     {
       "route": "USDT→USDC→USDT",
@@ -473,12 +419,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000003159578096188,
+      "grossUsdAssumingPeg": -0.000002772446604306,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.96840421903812e-7,
-      "netIndicativeUsd": -0.035005056418518095,
-      "block": 139932868
+      "competitionStressUsd": 9.972275533956938e-7,
+      "netIndicativeUsd": -0.035004669674157704,
+      "block": 139960993
     },
     {
       "route": "USDC→USDT→USDC",
@@ -500,12 +446,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000003159578107152,
+      "grossUsdAssumingPeg": -0.00000277244661824,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.96840421892848e-7,
-      "netIndicativeUsd": -0.03500505641852905,
-      "block": 139932868
+      "competitionStressUsd": 9.9722755338176e-7,
+      "netIndicativeUsd": -0.03500466967417162,
+      "block": 139960993
     },
     {
       "route": "USDT→WBNB→USDT",
@@ -519,47 +465,128 @@
           "feeBps": 20
         },
         {
-          "venue": "PancakeV2",
-          "from": "WBNB",
-          "to": "USDT",
-          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000003572186588888,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.96427813411112e-7,
-      "netIndicativeUsd": -0.035005468614402305,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→WBNB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
-          "feeBps": 20
-        },
-        {
           "venue": "ApeSwap",
           "from": "WBNB",
-          "to": "USDC",
-          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
+          "to": "USDT",
+          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
           "feeBps": 30
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000003606366821107,
+      "grossUsdAssumingPeg": -0.0000027976640551,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.96393633178893e-7,
-      "netIndicativeUsd": -0.03500550276045429,
-      "block": 139932868
+      "competitionStressUsd": 9.972023359449e-7,
+      "netIndicativeUsd": -0.035004694866391045,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BUSD→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "BUSD",
+          "pool": "0x2e707261d086687470B515B320478Eb1C88D49bb",
+          "feeBps": 30
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BUSD",
+          "to": "USDT",
+          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000002864212078889,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.971357879211111e-7,
+      "netIndicativeUsd": -0.03500476134786681,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BUSD→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDT",
+          "to": "BUSD",
+          "pool": "0xDA8ceb724A06819c0A5cDb4304ea0cB27F8304cF",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BUSD",
+          "to": "USDT",
+          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000003026817834256,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.96973182165744e-7,
+      "netIndicativeUsd": -0.03500492379101642,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→WBNB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "WBNB",
+          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
+          "feeBps": 25
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "WBNB",
+          "to": "USDT",
+          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000003561860617983,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.96438139382017e-7,
+      "netIndicativeUsd": -0.03500545829875737,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BTCB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDT",
+          "to": "BTCB",
+          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BTCB",
+          "to": "USDT",
+          "pool": "0x3F803EC2b816Ea7F06EC76aA2B6f2532F9892d62",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000003750274058335,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.96249725941665e-7,
+      "netIndicativeUsd": -0.03500564652378428,
+      "block": 139960993
     },
     {
       "route": "USDT→BUSD→USDT",
@@ -586,7 +613,7 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.96166438340684e-7,
       "netIndicativeUsd": -0.03500572972809766,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDT→ETH→USDT",
@@ -600,74 +627,20 @@
           "feeBps": 20
         },
         {
-          "venue": "ApeSwap",
+          "venue": "PancakeV2",
           "from": "ETH",
           "to": "USDT",
-          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
-          "feeBps": 30
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.00000387808185067,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.9612191814933e-7,
-      "netIndicativeUsd": -0.035005774203768825,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→WBNB→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "WBNB",
-          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
+          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
           "feeBps": 25
-        },
-        {
-          "venue": "ApeSwap",
-          "from": "WBNB",
-          "to": "USDT",
-          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
-          "feeBps": 30
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000003974364758664,
+      "grossUsdAssumingPeg": -0.000003939311154937,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.960256352413362e-7,
-      "netIndicativeUsd": -0.035005870390393906,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→BTCB→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "BTCB",
-          "pool": "0x3F803EC2b816Ea7F06EC76aA2B6f2532F9892d62",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "BTCB",
-          "to": "USDT",
-          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004057220620325,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95942779379675e-7,
-      "netIndicativeUsd": -0.03500595316339971,
-      "block": 139932868
+      "competitionStressUsd": 9.96060688845063e-7,
+      "netIndicativeUsd": -0.035005835371843784,
+      "block": 139960993
     },
     {
       "route": "USDC→BUSD→USDC",
@@ -694,61 +667,115 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.959225303371651e-7,
       "netIndicativeUsd": -0.035005973392193176,
-      "block": 139932868
+      "block": 139960993
     },
     {
-      "route": "USDT→ETH→USDT",
+      "route": "USDC→WBNB→USDC",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "ETH",
-          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
-          "feeBps": 25
+          "venue": "BiswapV2",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
+          "feeBps": 20
         },
         {
-          "venue": "ApeSwap",
-          "from": "ETH",
-          "to": "USDT",
-          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
-          "feeBps": 30
+          "venue": "PancakeV2",
+          "from": "WBNB",
+          "to": "USDC",
+          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
+          "feeBps": 25
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004124772122758,
+      "grossUsdAssumingPeg": -0.000004164490614215,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95875227877242e-7,
-      "netIndicativeUsd": -0.035006020647350644,
-      "block": 139932868
+      "competitionStressUsd": 9.958355093857852e-7,
+      "netIndicativeUsd": -0.035006060326123606,
+      "block": 139960993
     },
     {
-      "route": "USDT→ETH→USDT",
+      "route": "USDT→WBNB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDT",
+          "to": "WBNB",
+          "pool": "0x8840C6252e2e86e545deFb6da98B2a0E26d8C1BA",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "WBNB",
+          "to": "USDT",
+          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000004230651436131,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.95769348563869e-7,
+      "netIndicativeUsd": -0.0350061264207847,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→CAKE→USDT",
       "amount": 0.001,
       "steps": [
         {
           "venue": "PancakeV2",
           "from": "USDT",
-          "to": "ETH",
-          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
+          "to": "CAKE",
+          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
           "feeBps": 25
         },
         {
           "venue": "BiswapV2",
-          "from": "ETH",
+          "from": "CAKE",
           "to": "USDT",
-          "pool": "0x63b30de1A998e9E64FD58A21F68D323B9BcD8F85",
+          "pool": "0x5032A2fB29B72ad8dAcC71429A2a81DF637433bb",
           "feeBps": 20
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004242702305094,
+      "grossUsdAssumingPeg": -0.000004264410993029,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.957572976949059e-7,
-      "netIndicativeUsd": -0.03500613845960279,
-      "block": 139932868
+      "competitionStressUsd": 9.95735589006971e-7,
+      "netIndicativeUsd": -0.03500616014658204,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→BUSD→USDC",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDC",
+          "to": "BUSD",
+          "pool": "0x2354ef4DF11afacb85a5C7f98B624072ECcddbB1",
+          "feeBps": 25
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "BUSD",
+          "to": "USDC",
+          "pool": "0x6f2829B3061211C24a34583647e222f72Ff2e962",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000004504292429472,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.954957075705282e-7,
+      "netIndicativeUsd": -0.03500639978813704,
+      "block": 139960993
     },
     {
       "route": "USDC→BUSD→USDC",
@@ -770,12 +797,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004419359780802,
+      "grossUsdAssumingPeg": -0.000004567084230339,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95580640219198e-7,
-      "netIndicativeUsd": -0.03500631494042102,
-      "block": 139932868
+      "competitionStressUsd": 9.95432915769661e-7,
+      "netIndicativeUsd": -0.03500646251714611,
+      "block": 139960993
     },
     {
       "route": "USDC→BUSD→USDC",
@@ -797,120 +824,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004607365879667,
+      "grossUsdAssumingPeg": -0.000004755062432822,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.953926341203329e-7,
-      "netIndicativeUsd": -0.035006502758513795,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→BUSD→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "BUSD",
-          "pool": "0x2354ef4DF11afacb85a5C7f98B624072ECcddbB1",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "BUSD",
-          "to": "USDC",
-          "pool": "0x6f2829B3061211C24a34583647e222f72Ff2e962",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004651984319308,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95348015680692e-7,
-      "netIndicativeUsd": -0.03500654733233499,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→ETH→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDT",
-          "to": "ETH",
-          "pool": "0x63b30de1A998e9E64FD58A21F68D323B9BcD8F85",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "ETH",
-          "to": "USDT",
-          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004747287158693,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.952527128413072e-7,
-      "netIndicativeUsd": -0.035006642539871534,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→WBNB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "WBNB",
-          "to": "USDC",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004786065563297,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95213934436703e-7,
-      "netIndicativeUsd": -0.035006681279497735,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→BTCB→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDT",
-          "to": "BTCB",
-          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "BTCB",
-          "to": "USDT",
-          "pool": "0x3F803EC2b816Ea7F06EC76aA2B6f2532F9892d62",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000004932666473776,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.95067333526224e-7,
-      "netIndicativeUsd": -0.035006827733807304,
-      "block": 139932868
+      "competitionStressUsd": 9.95244937567178e-7,
+      "netIndicativeUsd": -0.03500665030737039,
+      "block": 139960993
     },
     {
       "route": "USDT→WBNB→USDT",
@@ -932,77 +851,50 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000005416971707953,
+      "grossUsdAssumingPeg": -0.000004759291409117,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.94583028292047e-7,
-      "netIndicativeUsd": -0.03500731155473625,
-      "block": 139932868
+      "competitionStressUsd": 9.952407085908829e-7,
+      "netIndicativeUsd": -0.03500665453211771,
+      "block": 139960993
     },
     {
-      "route": "USDT→USDC→USDT",
+      "route": "USDC→WBNB→USDC",
       "amount": 0.001,
       "steps": [
         {
           "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "USDC",
-          "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
           "feeBps": 25
         },
         {
           "venue": "BiswapV2",
-          "from": "USDC",
-          "to": "USDT",
-          "pool": "0x1483767E665B3591677Fd49F724bf7430C18Bf83",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000005828655092775,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.94171344907225e-7,
-      "netIndicativeUsd": -0.03500772282643769,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→USDT→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDC",
-          "to": "USDT",
-          "pool": "0x1483767E665B3591677Fd49F724bf7430C18Bf83",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "USDT",
+          "from": "WBNB",
           "to": "USDC",
-          "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
-          "feeBps": 25
+          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
+          "feeBps": 20
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000005828655140522,
+      "grossUsdAssumingPeg": -0.000004825513879882,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.941713448594782e-7,
-      "netIndicativeUsd": -0.035007722826485385,
-      "block": 139932868
+      "competitionStressUsd": 9.951744861201182e-7,
+      "netIndicativeUsd": -0.035006720688366,
+      "block": 139960993
     },
     {
       "route": "USDT→ETH→USDT",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "ApeSwap",
+          "venue": "PancakeV2",
           "from": "USDT",
           "to": "ETH",
-          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
-          "feeBps": 30
+          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
+          "feeBps": 25
         },
         {
           "venue": "BiswapV2",
@@ -1013,12 +905,120 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006116160343205,
+      "grossUsdAssumingPeg": -0.000005050432745975,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93883839656795e-7,
-      "netIndicativeUsd": -0.035008010044182865,
-      "block": 139932868
+      "competitionStressUsd": 9.94949567254025e-7,
+      "netIndicativeUsd": -0.035006945382313234,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BTCB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "BTCB",
+          "pool": "0x3F803EC2b816Ea7F06EC76aA2B6f2532F9892d62",
+          "feeBps": 25
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "BTCB",
+          "to": "USDT",
+          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000005239249263625,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.947607507363752e-7,
+      "netIndicativeUsd": -0.03500713401001437,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→USDC→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "USDC",
+          "pool": "0xcd1e0B85B72EA3Ecdf8A4B79c7bf9bCFf5113829",
+          "feeBps": 30
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "USDC",
+          "to": "USDT",
+          "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000005888326287145,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.941116737128551e-7,
+      "netIndicativeUsd": -0.03500778243796086,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→USDT→USDC",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDC",
+          "to": "USDT",
+          "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
+          "feeBps": 25
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "USDC",
+          "pool": "0xcd1e0B85B72EA3Ecdf8A4B79c7bf9bCFf5113829",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000005891128460099,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.941088715399012e-7,
+      "netIndicativeUsd": -0.03500778523733164,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BUSD→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "BUSD",
+          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+          "feeBps": 25
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "BUSD",
+          "to": "USDT",
+          "pool": "0xDA8ceb724A06819c0A5cDb4304ea0cB27F8304cF",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000005961030747159,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.94038969252841e-7,
+      "netIndicativeUsd": -0.03500785506971642,
+      "block": 139960993
     },
     {
       "route": "USDT→BUSD→USDT",
@@ -1045,7 +1045,7 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.938468809703471e-7,
       "netIndicativeUsd": -0.03500804696591063,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDC→BUSD→USDC",
@@ -1072,142 +1072,88 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.93821256633151e-7,
       "netIndicativeUsd": -0.03500807256462348,
-      "block": 139932868
+      "block": 139960993
     },
     {
-      "route": "USDC→WBNB→USDC",
+      "route": "USDT→CAKE→USDT",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
+          "venue": "BiswapV2",
+          "from": "USDT",
+          "to": "CAKE",
+          "pool": "0x5032A2fB29B72ad8dAcC71429A2a81DF637433bb",
+          "feeBps": 20
         },
         {
-          "venue": "ApeSwap",
-          "from": "WBNB",
-          "to": "USDC",
-          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
-          "feeBps": 30
+          "venue": "PancakeV2",
+          "from": "CAKE",
+          "to": "USDT",
+          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
+          "feeBps": 25
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006223460151836,
+      "grossUsdAssumingPeg": -0.000006189757093531,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93776539848164e-7,
-      "netIndicativeUsd": -0.03500811723669169,
-      "block": 139932868
+      "competitionStressUsd": 9.93810242906469e-7,
+      "netIndicativeUsd": -0.03500808356733644,
+      "block": 139960993
     },
     {
       "route": "USDT→USDC→USDT",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "ApeSwap",
+          "venue": "PancakeV2",
           "from": "USDT",
           "to": "USDC",
-          "pool": "0xcd1e0B85B72EA3Ecdf8A4B79c7bf9bCFf5113829",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "USDT",
           "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
           "feeBps": 25
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "USDC",
+          "to": "USDT",
+          "pool": "0x1483767E665B3591677Fd49F724bf7430C18Bf83",
+          "feeBps": 20
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006224674425824,
+      "grossUsdAssumingPeg": -0.000006214600137782,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93775325574176e-7,
-      "netIndicativeUsd": -0.0350081184497514,
-      "block": 139932868
+      "competitionStressUsd": 9.937853998622181e-7,
+      "netIndicativeUsd": -0.03500810838553765,
+      "block": 139960993
     },
     {
       "route": "USDC→USDT→USDC",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
+          "venue": "BiswapV2",
           "from": "USDC",
           "to": "USDT",
+          "pool": "0x1483767E665B3591677Fd49F724bf7430C18Bf83",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "USDC",
           "pool": "0xEc6557348085Aa57C72514D67070dC863C0a5A8c",
           "feeBps": 25
-        },
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "USDC",
-          "pool": "0xcd1e0B85B72EA3Ecdf8A4B79c7bf9bCFf5113829",
-          "feeBps": 30
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006226174152793,
+      "grossUsdAssumingPeg": -0.00000621460018845,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93773825847207e-7,
-      "netIndicativeUsd": -0.035008119947978644,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→BUSD→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "BUSD",
-          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "BUSD",
-          "to": "USDT",
-          "pool": "0xDA8ceb724A06819c0A5cDb4304ea0cB27F8304cF",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006396255845692,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.936037441543082e-7,
-      "netIndicativeUsd": -0.03500828985958985,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→WBNB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
-          "feeBps": 30
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "WBNB",
-          "to": "USDC",
-          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006404845031348,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93595154968652e-7,
-      "netIndicativeUsd": -0.035008298440186325,
-      "block": 139932868
+      "competitionStressUsd": 9.9378539981155e-7,
+      "netIndicativeUsd": -0.035008108385588266,
+      "block": 139960993
     },
     {
       "route": "USDC→BUSD→USDC",
@@ -1229,120 +1175,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006564522325728,
+      "grossUsdAssumingPeg": -0.000006417094302949,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93435477674272e-7,
-      "netIndicativeUsd": -0.035008457957803406,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→BTCB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "BTCB",
-          "pool": "0x2dF244535624761f6fCc381CaE3e9b903429d9Ff",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "BTCB",
-          "to": "USDC",
-          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006605067484051,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93394932515949e-7,
-      "netIndicativeUsd": -0.03500849846241657,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→WBNB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "WBNB",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "WBNB",
-          "to": "USDC",
-          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006612203880564,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.933877961194362e-7,
-      "netIndicativeUsd": -0.03500850559167669,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→ETH→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "ETH",
-          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "ETH",
-          "to": "USDT",
-          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000006865808080749,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.93134191919251e-7,
-      "netIndicativeUsd": -0.03500875894227267,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→WBNB→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "WBNB",
-          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
-          "feeBps": 30
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "WBNB",
-          "to": "USDT",
-          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.00000700957742352,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.929904225764799e-7,
-      "netIndicativeUsd": -0.0350089025678461,
-      "block": 139932868
+      "competitionStressUsd": 9.93582905697051e-7,
+      "netIndicativeUsd": -0.035008310677208644,
+      "block": 139960993
     },
     {
       "route": "USDC→USDT→USDC",
@@ -1364,12 +1202,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000007056817049963,
+      "grossUsdAssumingPeg": -0.000007106157788108,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.92943182950037e-7,
-      "netIndicativeUsd": -0.035008949760232916,
-      "block": 139932868
+      "competitionStressUsd": 9.92893842211892e-7,
+      "netIndicativeUsd": -0.035008999051630324,
+      "block": 139960993
     },
     {
       "route": "USDT→USDC→USDT",
@@ -1391,12 +1229,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000007058542492304,
+      "grossUsdAssumingPeg": -0.000007108074639997,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.92941457507696e-7,
-      "netIndicativeUsd": -0.035008951483949814,
-      "block": 139932868
+      "competitionStressUsd": 9.928919253600029e-7,
+      "netIndicativeUsd": -0.03500900096656536,
+      "block": 139960993
     },
     {
       "route": "USDT→WBNB→USDT",
@@ -1418,12 +1256,39 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000007431941383012,
+      "grossUsdAssumingPeg": -0.000007186773721312,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.925680586169881e-7,
-      "netIndicativeUsd": -0.035009324509441636,
-      "block": 139932868
+      "competitionStressUsd": 9.92813226278688e-7,
+      "netIndicativeUsd": -0.03500907958694759,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→WBNB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "WBNB",
+          "pool": "0x83C5b5b309EE8E232Fe9dB217d394e262a71bCC0",
+          "feeBps": 30
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "WBNB",
+          "to": "USDT",
+          "pool": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000007420660788135,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.92579339211865e-7,
+      "netIndicativeUsd": -0.03500931324012735,
+      "block": 139960993
     },
     {
       "route": "USDT→BUSD→USDT",
@@ -1445,12 +1310,93 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000008548167151553,
+      "grossUsdAssumingPeg": -0.000008113884650922,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.91451832848447e-7,
-      "netIndicativeUsd": -0.0350104396189844,
-      "block": 139932868
+      "competitionStressUsd": 9.918861153490779e-7,
+      "netIndicativeUsd": -0.035010005770766274,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→CAKE→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "CAKE",
+          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
+          "feeBps": 25
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "CAKE",
+          "to": "USDT",
+          "pool": "0xC32f6cF83C153729153f15bDFD5BbC9E9148947F",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000008117099091294,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.91882900908706e-7,
+      "netIndicativeUsd": -0.035010008981992205,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→ETH→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "ETH",
+          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
+          "feeBps": 30
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "ETH",
+          "to": "USDT",
+          "pool": "0x531FEbfeb9a61D948c384ACFBe6dCc51057AEa7e",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000008477538732454,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.91522461267546e-7,
+      "netIndicativeUsd": -0.03501036906119372,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→ETH→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "ETH",
+          "pool": "0xF5d1FB15a517Bc9F7568751c6a42545CFf28465b",
+          "feeBps": 30
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "ETH",
+          "to": "USDT",
+          "pool": "0x63b30de1A998e9E64FD58A21F68D323B9BcD8F85",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000008534009791869,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.91465990208131e-7,
+      "netIndicativeUsd": -0.035010425475782085,
+      "block": 139960993
     },
     {
       "route": "USDT→CAKE→USDT",
@@ -1477,34 +1423,7 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.906964429502182e-7,
       "netIndicativeUsd": -0.035011194253492736,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→BTCB→USDC",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "BiswapV2",
-          "from": "USDC",
-          "to": "BTCB",
-          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "BTCB",
-          "to": "USDC",
-          "pool": "0x2dF244535624761f6fCc381CaE3e9b903429d9Ff",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000010320181989458,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.89679818010542e-7,
-      "netIndicativeUsd": -0.03501220986180747,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDT→USDC→USDT",
@@ -1526,12 +1445,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000010609127325889,
+      "grossUsdAssumingPeg": -0.000010559960037352,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.89390872674111e-7,
-      "netIndicativeUsd": -0.03501249851819856,
-      "block": 139932868
+      "competitionStressUsd": 9.894400399626482e-7,
+      "netIndicativeUsd": -0.03501244940007732,
+      "block": 139960993
     },
     {
       "route": "USDC→USDT→USDC",
@@ -1553,12 +1472,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000010622703342011,
+      "grossUsdAssumingPeg": -0.000010573346527708,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.89377296657989e-7,
-      "netIndicativeUsd": -0.03501251208063867,
-      "block": 139932868
+      "competitionStressUsd": 9.89426653472292e-7,
+      "netIndicativeUsd": -0.03501246277318118,
+      "block": 139960993
     },
     {
       "route": "USDT→CAKE→USDT",
@@ -1585,7 +1504,34 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 9.88195001178388e-7,
       "netIndicativeUsd": -0.03501369319382279,
-      "block": 139932868
+      "block": 139960993
+    },
+    {
+      "route": "USDT→CAKE→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "CAKE",
+          "pool": "0xC32f6cF83C153729153f15bDFD5BbC9E9148947F",
+          "feeBps": 30
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "CAKE",
+          "to": "USDT",
+          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000012534322511161,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.87465677488839e-7,
+      "netIndicativeUsd": -0.03501442178818866,
+      "block": 139960993
     },
     {
       "route": "USDT→USDC→USDT",
@@ -1607,12 +1553,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000012422594187562,
+      "grossUsdAssumingPeg": -0.000012755446751706,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.87577405812438e-7,
-      "netIndicativeUsd": -0.03501431017159338,
-      "block": 139932868
+      "competitionStressUsd": 9.87244553248294e-7,
+      "netIndicativeUsd": -0.035014642691304956,
+      "block": 139960993
     },
     {
       "route": "USDC→USDT→USDC",
@@ -1634,66 +1580,93 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000012443147388819,
+      "grossUsdAssumingPeg": -0.000012777277766693,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.87556852611181e-7,
-      "netIndicativeUsd": -0.03501433070424144,
-      "block": 139932868
+      "competitionStressUsd": 9.87222722233307e-7,
+      "netIndicativeUsd": -0.03501466450048893,
+      "block": 139960993
     },
     {
-      "route": "USDT→CAKE→USDT",
+      "route": "USDC→WBNB→USDC",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "CAKE",
-          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
-          "feeBps": 25
+          "venue": "ApeSwap",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
+          "feeBps": 30
         },
         {
           "venue": "BiswapV2",
-          "from": "CAKE",
-          "to": "USDT",
-          "pool": "0x5032A2fB29B72ad8dAcC71429A2a81DF637433bb",
+          "from": "WBNB",
+          "to": "USDC",
+          "pool": "0x06Cd679121Ec37B0A2FD673D4976B09d81791856",
           "feeBps": 20
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000018992645268895,
+      "grossUsdAssumingPeg": -0.000013323783570628,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.81007354731105e-7,
-      "netIndicativeUsd": -0.03502087365262363,
-      "block": 139932868
+      "competitionStressUsd": 9.86676216429372e-7,
+      "netIndicativeUsd": -0.03501521045978706,
+      "block": 139960993
     },
     {
-      "route": "USDT→CAKE→USDT",
+      "route": "USDC→WBNB→USDC",
       "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "CAKE",
-          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
-          "feeBps": 25
+          "venue": "ApeSwap",
+          "from": "USDC",
+          "to": "WBNB",
+          "pool": "0xd00302278693E5084e2B06A996d1D14aE3467fE6",
+          "feeBps": 30
         },
         {
-          "venue": "ApeSwap",
-          "from": "CAKE",
-          "to": "USDT",
-          "pool": "0xC32f6cF83C153729153f15bDFD5BbC9E9148947F",
-          "feeBps": 30
+          "venue": "PancakeV2",
+          "from": "WBNB",
+          "to": "USDC",
+          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
+          "feeBps": 25
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000022728655103682,
+      "grossUsdAssumingPeg": -0.000013490595632088,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.77271344896318e-7,
-      "netIndicativeUsd": -0.035024605926448585,
-      "block": 139932868
+      "competitionStressUsd": 9.86509404367912e-7,
+      "netIndicativeUsd": -0.03501537710503646,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→DOGE→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "DOGE",
+          "pool": "0xC5fEaF5cA55b406697f32b4a2811d2670582B821",
+          "feeBps": 30
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "DOGE",
+          "to": "USDT",
+          "pool": "0xC17555705C3bdc8Ec3e0d33dC9Bbe78A36fffAC2",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.00001488304510733,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.8511695489267e-7,
+      "netIndicativeUsd": -0.03501676816206223,
+      "block": 139960993
     },
     {
       "route": "USDT→DOGE→USDT",
@@ -1715,12 +1688,39 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000029458243170524,
+      "grossUsdAssumingPeg": -0.000023215484899275,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.70541756829476e-7,
-      "netIndicativeUsd": -0.03503132878492736,
-      "block": 139932868
+      "competitionStressUsd": 9.767845151007249e-7,
+      "netIndicativeUsd": -0.035025092269414373,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDC",
+          "to": "BTCB",
+          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BTCB",
+          "to": "USDC",
+          "pool": "0x2dF244535624761f6fCc381CaE3e9b903429d9Ff",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000024342670673076,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.75657329326924e-7,
+      "netIndicativeUsd": -0.03502621832800241,
+      "block": 139960993
     },
     {
       "route": "USDT→DOGE→USDT",
@@ -1742,12 +1742,39 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000052193188395642,
+      "grossUsdAssumingPeg": -0.000028877509118145,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.47806811604358e-7,
-      "netIndicativeUsd": -0.03505404099520725,
-      "block": 139932868
+      "competitionStressUsd": 9.71122490881855e-7,
+      "netIndicativeUsd": -0.03503074863160903,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→DOGE→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "PancakeV2",
+          "from": "USDT",
+          "to": "DOGE",
+          "pool": "0x0fA119e6a12e3540c2412f9EdA0221Ffd16a7934",
+          "feeBps": 25
+        },
+        {
+          "venue": "ApeSwap",
+          "from": "DOGE",
+          "to": "USDT",
+          "pool": "0xC5fEaF5cA55b406697f32b4a2811d2670582B821",
+          "feeBps": 30
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000033564798777353,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 9.664352012226471e-7,
+      "netIndicativeUsd": -0.03503543123397858,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
@@ -1769,39 +1796,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000058714615044262,
+      "grossUsdAssumingPeg": -0.000039462657972528,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.41285384955738e-7,
-      "netIndicativeUsd": -0.035060555900429224,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→DOGE→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDT",
-          "to": "DOGE",
-          "pool": "0x0fA119e6a12e3540c2412f9EdA0221Ffd16a7934",
-          "feeBps": 25
-        },
-        {
-          "venue": "ApeSwap",
-          "from": "DOGE",
-          "to": "USDT",
-          "pool": "0xC5fEaF5cA55b406697f32b4a2811d2670582B821",
-          "feeBps": 30
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000062806807253566,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.37193192746434e-7,
-      "netIndicativeUsd": -0.035064644000446316,
-      "block": 139932868
+      "competitionStressUsd": 9.605373420274721e-7,
+      "netIndicativeUsd": -0.035041323195314555,
+      "block": 139960993
     },
     {
       "route": "USDT→BSW→USDT",
@@ -1823,39 +1823,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000211623170009111,
+      "grossUsdAssumingPeg": -0.000208898608788211,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 7.88376829990889e-7,
-      "netIndicativeUsd": -0.035213311546839106,
-      "block": 139932868
-    },
-    {
-      "route": "USDT→BTCB→USDT",
-      "amount": 0.001,
-      "steps": [
-        {
-          "venue": "ApeSwap",
-          "from": "USDT",
-          "to": "BTCB",
-          "pool": "0x84Ad6f8100cf7D2476107CeFB1E12FCc0db2cB70",
-          "feeBps": 30
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "BTCB",
-          "to": "USDT",
-          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
-          "feeBps": 20
-        }
-      ],
-      "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000551409540368962,
-      "flashPremiumAssumedUsd": 9e-7,
-      "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 4.48590459631038e-7,
-      "netIndicativeUsd": -0.035552758130828595,
-      "block": 139932868
+      "competitionStressUsd": 7.91101391211789e-7,
+      "netIndicativeUsd": -0.03521058971017943,
+      "block": 139960993
     },
     {
       "route": "USDT→BTCB→USDT",
@@ -1877,12 +1850,39 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.00055183138267147,
+      "grossUsdAssumingPeg": -0.00055740321663085,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 4.4816861732853e-7,
-      "netIndicativeUsd": -0.035553179551288804,
-      "block": 139932868
+      "competitionStressUsd": 4.4259678336915e-7,
+      "netIndicativeUsd": -0.03555874581341422,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→BTCB→USDT",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDT",
+          "to": "BTCB",
+          "pool": "0x84Ad6f8100cf7D2476107CeFB1E12FCc0db2cB70",
+          "feeBps": 30
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "BTCB",
+          "to": "USDT",
+          "pool": "0xa987f0b7098585c735cD943ee07544a84e923d1D",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000557512406460464,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 4.4248759353953605e-7,
+      "netIndicativeUsd": -0.035558854894054005,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
@@ -1904,12 +1904,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000720023838847336,
+      "grossUsdAssumingPeg": -0.000725718726781328,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 2.79976161152664e-7,
-      "netIndicativeUsd": -0.03572120381500849,
-      "block": 139932868
+      "competitionStressUsd": 2.74281273218672e-7,
+      "netIndicativeUsd": -0.03572689300805455,
+      "block": 139960993
     },
     {
       "route": "USDC→ETH→USDC",
@@ -1936,7 +1936,7 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 2.67675530200282e-7,
       "netIndicativeUsd": -0.03573349214532992,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDC→BSW→USDC",
@@ -1963,7 +1963,7 @@
       "gasAssumedUsd": 0.035,
       "competitionStressUsd": 7.824134705087999e-9,
       "netIndicativeUsd": -0.03599308368942963,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDC→CAKE→USDC",
@@ -1985,12 +1985,12 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000999999062668224,
+      "grossUsdAssumingPeg": -0.000999999062668221,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 9.37331776e-13,
+      "competitionStressUsd": 9.37331779e-13,
       "netIndicativeUsd": -0.03600089906360556,
-      "block": 139932868
+      "block": 139960993
     },
     {
       "route": "USDC→CAKE→USDC",
@@ -2012,30 +2012,50 @@
         }
       ],
       "hopCount": 2,
-      "grossUsdAssumingPeg": -0.000999999772223043,
+      "grossUsdAssumingPeg": -0.000999999775472715,
       "flashPremiumAssumedUsd": 9e-7,
       "gasAssumedUsd": 0.035,
-      "competitionStressUsd": 2.27776957e-13,
-      "netIndicativeUsd": -0.03600089977245082,
-      "block": 139932868
+      "competitionStressUsd": 2.24527285e-13,
+      "netIndicativeUsd": -0.036000899775697245,
+      "block": 139960993
     },
     {
-      "route": "USDC→DOGE→BTCB→USDC",
-      "amount": 0.004816,
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
+          "venue": "ApeSwap",
           "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
-          "feeBps": 25
+          "to": "BTCB",
+          "pool": "0xfc372c27c6e66C6972916D2d2597BE06EAaFa04e",
+          "feeBps": 30
         },
         {
-          "venue": "PancakeV2",
-          "from": "DOGE",
+          "venue": "BiswapV2",
+          "from": "BTCB",
+          "to": "USDC",
+          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
+          "feeBps": 20
+        }
+      ],
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000999999999724249,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 2.75751e-16,
+      "netIndicativeUsd": -0.03600089999972453,
+      "block": 139960993
+    },
+    {
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001,
+      "steps": [
+        {
+          "venue": "ApeSwap",
+          "from": "USDC",
           "to": "BTCB",
-          "pool": "0xEa5a744110dBd13fF01cf91B5C6E6CF78629363D",
-          "feeBps": 25
+          "pool": "0xfc372c27c6e66C6972916D2d2597BE06EAaFa04e",
+          "feeBps": 30
         },
         {
           "venue": "PancakeV2",
@@ -2045,183 +2065,135 @@
           "feeBps": 25
         }
       ],
-      "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000115849355559652,
-      "flashPremiumAssumedUsd": 0.0000043343999999999995,
-      "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000004931849355559653,
-      "netIndicativeUsd": -0.06489341689379591,
-      "block": 139932868
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000999999999728801,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 2.7119900000000003e-16,
+      "netIndicativeUsd": -0.03600089999972907,
+      "block": 139960993
     },
     {
-      "route": "USDC→DOGE→WBNB→USDC",
-      "amount": 0.004816,
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001,
       "steps": [
         {
           "venue": "PancakeV2",
           "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
+          "to": "BTCB",
+          "pool": "0x2dF244535624761f6fCc381CaE3e9b903429d9Ff",
           "feeBps": 25
         },
         {
-          "venue": "PancakeV2",
-          "from": "DOGE",
-          "to": "WBNB",
-          "pool": "0xac109C8025F272414fd9e2faA805a583708A017f",
-          "feeBps": 25
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "WBNB",
+          "venue": "ApeSwap",
+          "from": "BTCB",
           "to": "USDC",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
+          "pool": "0xfc372c27c6e66C6972916D2d2597BE06EAaFa04e",
+          "feeBps": 30
         }
       ],
-      "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000115762206834646,
-      "flashPremiumAssumedUsd": 0.0000043343999999999995,
-      "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000004931762206834646,
-      "netIndicativeUsd": -0.06489350395537219,
-      "block": 139932868
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000999999999847077,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 1.52923e-16,
+      "netIndicativeUsd": -0.036000899999847236,
+      "block": 139960993
     },
     {
-      "route": "USDC→DOGE→WBNB→USDC",
-      "amount": 0.004788,
+      "route": "USDC→BTCB→USDC",
+      "amount": 0.001,
       "steps": [
         {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
-          "feeBps": 25
-        },
-        {
           "venue": "BiswapV2",
-          "from": "DOGE",
-          "to": "WBNB",
-          "pool": "0x1eF315fa08e0E1B116D97E3dFE0aF292Ed8b7f02",
+          "from": "USDC",
+          "to": "BTCB",
+          "pool": "0xA8A42a8d7d44b64eeE0Da73465dFbdD44Af24617",
           "feeBps": 20
         },
         {
-          "venue": "PancakeV2",
-          "from": "WBNB",
+          "venue": "ApeSwap",
+          "from": "BTCB",
           "to": "USDC",
-          "pool": "0xd99c7F6C65857AC913a8f880A4cb84032AB2FC5b",
-          "feeBps": 25
+          "pool": "0xfc372c27c6e66C6972916D2d2597BE06EAaFa04e",
+          "feeBps": 30
         }
       ],
-      "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000114492159974708,
-      "flashPremiumAssumedUsd": 0.000004309199999999999,
-      "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000004902492159974708,
-      "netIndicativeUsd": -0.06489471953218527,
-      "block": 139932868
+      "hopCount": 2,
+      "grossUsdAssumingPeg": -0.000999999999847077,
+      "flashPremiumAssumedUsd": 9e-7,
+      "gasAssumedUsd": 0.035,
+      "competitionStressUsd": 1.52923e-16,
+      "netIndicativeUsd": -0.036000899999847236,
+      "block": 139960993
     },
     {
-      "route": "USDC→DOGE→BUSD→USDC",
-      "amount": 0.004759,
+      "route": "USDT→CAKE→BUSD→USDT",
+      "amount": 0.037454,
       "steps": [
         {
           "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
-          "feeBps": 25
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "DOGE",
-          "to": "BUSD",
-          "pool": "0xE27859308ae2424506D1ac7BF5bcb92D6a73e211",
-          "feeBps": 25
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "BUSD",
-          "to": "USDC",
-          "pool": "0x2354ef4DF11afacb85a5C7f98B624072ECcddbB1",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000113282951562009,
-      "flashPremiumAssumedUsd": 0.0000042831,
-      "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000004872282951562009,
-      "netIndicativeUsd": -0.06489587243138956,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→DOGE→CAKE→USDC",
-      "amount": 0.001389,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
-          "feeBps": 25
-        },
-        {
-          "venue": "BiswapV2",
-          "from": "DOGE",
+          "from": "USDT",
           "to": "CAKE",
-          "pool": "0x9EdEfCDa125b5157F3447ce708106fAb7429867a",
-          "feeBps": 20
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "CAKE",
-          "to": "USDC",
-          "pool": "0x177d955dCA80443A09E7a7F5946cA16b8E0dcA1C",
-          "feeBps": 25
-        }
-      ],
-      "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000106079262078226,
-      "flashPremiumAssumedUsd": 0.0000012501000000000001,
-      "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000001495079262078226,
-      "netIndicativeUsd": -0.06489666591718385,
-      "block": 139932868
-    },
-    {
-      "route": "USDC→DOGE→BUSD→USDC",
-      "amount": 0.004668,
-      "steps": [
-        {
-          "venue": "PancakeV2",
-          "from": "USDC",
-          "to": "DOGE",
-          "pool": "0x3EB4d745DB8e167758475375aD3F2033f6a8332f",
-          "feeBps": 25
-        },
-        {
-          "venue": "PancakeV2",
-          "from": "DOGE",
-          "to": "BUSD",
-          "pool": "0xE27859308ae2424506D1ac7BF5bcb92D6a73e211",
+          "pool": "0xA39Af17CE4a8eb807E076805Da1e2B8EA7D0755b",
           "feeBps": 25
         },
         {
           "venue": "BiswapV2",
-          "from": "BUSD",
-          "to": "USDC",
-          "pool": "0x6f2829B3061211C24a34583647e222f72Ff2e962",
+          "from": "CAKE",
+          "to": "BUSD",
+          "pool": "0x829328ec4091E6A50475917371c7427A2167E8C9",
           "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BUSD",
+          "to": "USDT",
+          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+          "feeBps": 25
         }
       ],
       "hopCount": 3,
-      "grossUsdAssumingPeg": 0.000112256693350842,
-      "flashPremiumAssumedUsd": 0.0000042012000000000005,
+      "grossUsdAssumingPeg": 0.000223014933098411,
+      "flashPremiumAssumedUsd": 0.0000337086,
       "gasAssumedUsd": 0.065,
-      "competitionStressUsd": 0.000004780256693350842,
-      "netIndicativeUsd": -0.06489672476334252,
-      "block": 139932868
+      "competitionStressUsd": 0.00003767701493309842,
+      "netIndicativeUsd": -0.06484837068183469,
+      "block": 139960993
+    },
+    {
+      "route": "USDT→ETH→BUSD→USDT",
+      "amount": 0.006701,
+      "steps": [
+        {
+          "venue": "BiswapV2",
+          "from": "USDT",
+          "to": "ETH",
+          "pool": "0x63b30de1A998e9E64FD58A21F68D323B9BcD8F85",
+          "feeBps": 20
+        },
+        {
+          "venue": "BiswapV2",
+          "from": "ETH",
+          "to": "BUSD",
+          "pool": "0xCfc551DaF4437E9e6516747c30012F094b74880a",
+          "feeBps": 20
+        },
+        {
+          "venue": "PancakeV2",
+          "from": "BUSD",
+          "to": "USDT",
+          "pool": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+          "feeBps": 25
+        }
+      ],
+      "hopCount": 3,
+      "grossUsdAssumingPeg": 0.000145811015668872,
+      "flashPremiumAssumedUsd": 0.0000060309,
+      "gasAssumedUsd": 0.065,
+      "competitionStressUsd": 0.000006846811015668872,
+      "netIndicativeUsd": -0.0648670666953468,
+      "block": 139960993
     }
   ],
   "topIndicativePositive": []
